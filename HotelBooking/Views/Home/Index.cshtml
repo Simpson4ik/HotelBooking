@@ -1,0 +1,42 @@
+﻿@using HotelBooking.ViewModels
+@model RoomsListViewModel
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Доступні номери</h2>
+    <span class="badge bg-primary fs-6">Всього знайдено: @Model?.PagingInfo.TotalItems</span>
+</div>
+
+<div class="row">
+    @foreach (var r in Model?.Rooms ?? Enumerable.Empty<HotelBooking.Models.Room>())
+    {
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <h4 class="card-title text-dark">@r.Name</h4>
+                    <h6 class="card-subtitle mb-3 text-muted">Категорія: <span class="badge bg-secondary">@r.Category</span></h6>
+                    <p class="card-text">@r.Description</p>
+                </div>
+                <div class="card-footer bg-white border-top-0 text-end">
+                    <h5 class="text-success fw-bold mb-0">@r.PricePerNight.ToString("c") <small class="text-muted fw-normal fs-6">/ ніч</small></h5>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<nav aria-label="Навігація сторінками" class="mt-4">
+    <ul class="pagination justify-content-center">
+        @for (int i = 1; i <= Model?.PagingInfo.TotalPages; i++)
+        {
+            <li class="page-item @(i == Model?.PagingInfo.CurrentPage ? "active" : "")">
+                <a class="page-link" asp-action="Index" asp-route-roomPage="@i">@i</a>
+            </li>
+        }
+    </ul>
+</nav>
+
+
+
+
+
+
