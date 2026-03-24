@@ -1,0 +1,47 @@
+﻿@model HotelBooking.ViewModels.CartIndexViewModel
+
+<div class="container mt-4">
+    <h2 class="mb-4">Ваше бронювання</h2>
+
+    <table class="table table-bordered table-hover shadow-sm bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th class="text-center">Кількість ночей</th>
+                <th>Номер</th>
+                <th class="text-end">Ціна за ніч</th>
+                <th class="text-end">Сума</th>
+                <th class="text-center">Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var line in Model.Cart.Lines)
+            {
+                <tr>
+                    <td class="text-center align-middle">@line.Quantity</td>
+                    <td class="align-middle">@line.Room.Name (@line.Room.Category)</td>
+                    <td class="text-end align-middle">@line.Room.PricePerNight.ToString("c")</td>
+                    <td class="text-end align-middle fw-bold">@((line.Quantity * line.Room.PricePerNight).ToString("c"))</td>
+                    <td class="text-center align-middle">
+                        <form asp-action="RemoveFromCart" method="post">
+                            <input type="hidden" name="roomId" value="@line.Room.RoomID" />
+                            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr class="table-light">
+                <td colspan="3" class="text-end fw-bold fs-5">До сплати:</td>
+                <td class="text-end fw-bold fs-5 text-success">@Model.Cart.ComputeTotalValue().ToString("c")</td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="text-end mt-4">
+        <a class="btn btn-outline-primary me-2" href="@Model.ReturnUrl">Повернутися до вибору</a>
+        <a class="btn btn-success" href="#">Підтвердити бронювання</a>
+    </div>
+</div>

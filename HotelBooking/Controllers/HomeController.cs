@@ -15,10 +15,11 @@ namespace HotelBooking.Controllers
             repository = repo;
         }
 
-        public IActionResult Index(int roomPage = 1)
+        public IActionResult Index(string? category, int roomPage = 1)
             => View(new RoomsListViewModel
             {
                 Rooms = repository.Rooms
+                    .Where(r => category == null || r.Category == category)
                     .OrderBy(r => r.RoomID)
                     .Skip((roomPage - 1) * PageSize)
                     .Take(PageSize),
@@ -26,8 +27,11 @@ namespace HotelBooking.Controllers
                 {
                     CurrentPage = roomPage,
                     ItemsPerPage = PageSize,
-                    TotalItems = repository.Rooms.Count()
-                }
+                    TotalItems = category == null
+                        ? repository.Rooms.Count()
+                        : repository.Rooms.Where(e => e.Category == category).Count()
+                },
+                CurrentCategory = category 
             });
     }
 }

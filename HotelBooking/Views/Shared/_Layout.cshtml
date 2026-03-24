@@ -17,9 +17,21 @@
     </header>
 
     <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card shadow-sm border-warning">
+                    <div class="card-body">
+                        @await Component.InvokeAsync("NavigationMenu")
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-9">
+                <main role="main" class="pb-3">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
     </div>
 
     <footer class="border-top footer text-muted mt-5 py-4 bg-white">

@@ -7,5 +7,6 @@ namespace HotelBooking.ViewModels
     {
         public IEnumerable<Room> Rooms { get; set; } = Enumerable.Empty<Room>();
         public PagingInfo PagingInfo { get; set; } = new();
+        public string? CurrentCategory { get; set; }
     }
 }
