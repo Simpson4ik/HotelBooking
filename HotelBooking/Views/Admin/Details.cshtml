@@ -1,0 +1,20 @@
+﻿@model HotelBooking.Models.Room
+
+<div class="container mt-4">
+    <h2>Деталі номера</h2>
+    <div class="card mt-3">
+        <div class="card-header bg-info text-white">
+            <h4>@Model.Name</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>ID Номера:</strong> @Model.RoomID</p>
+            <p><strong>Категорія:</strong> @Model.Category</p>
+            <p><strong>Ціна за ніч:</strong> @Model.PricePerNight.ToString("c")</p>
+            <p><strong>Опис:</strong> @Model.Description</p>
+        </div>
+        <div class="card-footer">
+            <a asp-action="Edit" asp-route-id="@Model.RoomID" class="btn btn-warning">Редагувати</a>
+            <a asp-action="Index" class="btn btn-secondary">Повернутися до списку</a>
+        </div>
+    </div>
+</div>

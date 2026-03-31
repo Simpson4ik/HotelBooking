@@ -1,0 +1,16 @@
+﻿@model HotelBooking.Models.Room
+
+<div class="container mt-4">
+    <h2 class="text-danger">Підтвердження видалення</h2>
+    <div class="alert alert-warning">
+        <h4>Ви впевнені, що хочете видалити цей номер?</h4>
+        <p><strong>@Model.Name</strong> (@Model.Category)</p>
+        
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="RoomID" />
+        <button type="submit" class="btn btn-danger">Так, видалити</button>
+        <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+    </form>
+</div>
