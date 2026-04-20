@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-using HotelBooking.Models;
+using HotelBooking.Data;  
 
 namespace HotelBooking.ViewModels
 {

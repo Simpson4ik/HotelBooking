@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using HotelBooking.Models;
+﻿using HotelBooking.Data;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using System.Linq;
 
 namespace HotelBooking.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class AdminController : Controller
     {
         private IHotelRepository repository;

@@ -1,6 +1,6 @@
 ﻿using System.Linq;
 
-namespace HotelBooking.Models
+namespace HotelBooking.Data
 {
     public interface IHotelRepository
     {

@@ -1,7 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 
-namespace HotelBooking.Models
+namespace HotelBooking.Data
+
 {
     public class BookingCart
     {

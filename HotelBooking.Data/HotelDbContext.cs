@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
-namespace HotelBooking.Models
+namespace HotelBooking.Data
 {
     public class HotelDbContext : DbContext
     {

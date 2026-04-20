@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using HotelBooking.Models;
+using HotelBooking.Data;
 using HotelBooking.ViewModels;
 using System.Linq;
 

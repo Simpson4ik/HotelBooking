@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-
-namespace HotelBooking.Models
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
+namespace HotelBooking.Data
 {
     public static class SeedData
     {

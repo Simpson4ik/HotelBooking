@@ -7,7 +7,7 @@
 </div>
 
 <div class="row">
-    @foreach (var r in Model?.Rooms ?? Enumerable.Empty<HotelBooking.Models.Room>())
+    @foreach (var r in Model?.Rooms ?? Enumerable.Empty<HotelBooking.Data.Room>())
     {
         <partial name="RoomSummary" model="r" />
     }
