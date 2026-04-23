@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="HotelBooking.BlazorClient/HotelBooking.BlazorClient.csproj" />
   <Project Path="HotelBooking.Data/HotelBooking.Data.csproj" Id="56cfd5af-d660-4e9e-8e10-785310f8d5c5" />
   <Project Path="HotelBooking.WebApi/HotelBooking.WebApi.csproj" Id="b1470c94-ee14-497e-ab37-f5588ca2822a" />
   <Project Path="HotelBooking/HotelBooking.csproj" />

@@ -1,0 +1,54 @@
+﻿@page "/register"
+@inject HotelBooking.BlazorClient.Services.IAuthService AuthService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Реєстрація</PageTitle>
+
+<h3>Реєстрація нового користувача</h3>
+
+@if (ShowRegistrationErrors)
+{
+    <div class="alert alert-danger" role="alert">
+        @Error
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="mb-3">
+            <label for="email" class="form-label">Email адреса</label>
+            <input id="email" class="form-control" @bind="registerModel.Email" />
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label">Пароль</label>
+            <input type="password" id="password" class="form-control" @bind="registerModel.Password" />
+        </div>
+        <div class="mb-3">
+            <label for="confirm" class="form-label">Підтвердження паролю</label>
+            <input type="password" id="confirm" class="form-control" @bind="registerModel.ConfirmPassword" />
+        </div>
+        <button class="btn btn-primary" @onclick="ExecuteRegistration">Зареєструватися</button>
+    </div>
+</div>
+
+@code {
+    private HotelBooking.BlazorClient.Models.RegisterModel registerModel = new();
+    private bool ShowRegistrationErrors;
+    private string Error = string.Empty;
+
+    private async Task ExecuteRegistration()
+    {
+        ShowRegistrationErrors = false;
+        var result = await AuthService.Register(registerModel);
+
+        if (result.IsSuccess)
+        {
+            NavigationManager.NavigateTo("/login");
+        }
+        else
+        {
+            Error = result.Error ?? "Виникла помилка під час реєстрації.";
+            ShowRegistrationErrors = true;
+        }
+    }
+}

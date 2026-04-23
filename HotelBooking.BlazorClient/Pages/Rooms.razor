@@ -1,0 +1,135 @@
+﻿@page "/rooms"
+@inject HttpClient Http
+@using HotelBooking.BlazorClient.Models
+
+<PageTitle>Кімнати готелю</PageTitle>
+
+<h3>Список кімнат</h3>
+
+@if (rooms == null)
+{
+    <p><em>Завантаження даних з API...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Назва</th>
+                <th>Категорія</th>
+                <th>Опис</th>
+                <th>Ціна за ніч</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var room in rooms)
+            {
+                <tr>
+                    <td>@room.Name</td>
+                    <td>@room.Category</td>
+                    <td>@room.Description</td>
+                    <td>@room.PricePerNight</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary" @onclick="() => EditRoom(room)">Редагувати</button>
+                        <button class="btn btn-sm btn-danger" @onclick="() => DeleteRoom(room.RoomID)">Видалити</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <hr />
+    <h4>@(isEditing ? "Редагувати кімнату" : "Додати нову кімнату")</h4>
+    
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <input class="form-control" @bind="currentRoom.Name" placeholder="Назва" />
+        </div>
+        <div class="col-md-2">
+            <input class="form-control" @bind="currentRoom.Category" placeholder="Категорія" />
+        </div>
+        <div class="col-md-4">
+            <input class="form-control" @bind="currentRoom.Description" placeholder="Опис" />
+        </div>
+        <div class="col-md-2">
+            <input class="form-control" type="number" @bind="currentRoom.PricePerNight" placeholder="Ціна" />
+        </div>
+        <div class="col-md-1">
+            @if (isEditing)
+            {
+                <button class="btn btn-warning w-100" @onclick="UpdateRoom">Зберегти</button>
+                <button class="btn btn-secondary w-100 mt-1" @onclick="CancelEdit">Скасувати</button>
+            }
+            else
+            {
+                <button class="btn btn-success w-100" @onclick="AddRoom">Додати</button>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    private Room[]? rooms;
+    private Room currentRoom = new(); 
+    private bool isEditing = false;   
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadRooms();
+    }
+
+    private async Task LoadRooms()
+    {
+        rooms = await Http.GetFromJsonAsync<Room[]>("api/rooms");
+    }
+
+    private async Task AddRoom()
+    {
+        var response = await Http.PostAsJsonAsync("api/rooms", currentRoom);
+        if (response.IsSuccessStatusCode)
+        {
+            await LoadRooms();
+            currentRoom = new();
+        }
+    }
+
+    private async Task DeleteRoom(int id)
+    {
+        var response = await Http.DeleteAsync($"api/rooms/{id}");
+        if (response.IsSuccessStatusCode)
+        {
+            await LoadRooms();
+        }
+    }
+
+
+    private void EditRoom(Room room)
+    {
+        currentRoom = new Room
+        {
+            RoomID = room.RoomID,
+            Name = room.Name,
+            Category = room.Category,
+            Description = room.Description,
+            PricePerNight = room.PricePerNight
+        };
+        isEditing = true;
+    }
+
+    private async Task UpdateRoom()
+    {
+        var response = await Http.PutAsJsonAsync($"api/rooms/{currentRoom.RoomID}", currentRoom);
+        if (response.IsSuccessStatusCode)
+        {
+            await LoadRooms();
+            CancelEdit(); 
+        }
+    }
+
+    private void CancelEdit()
+    {
+        currentRoom = new();
+        isEditing = false;
+    }
+}
