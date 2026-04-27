@@ -5,7 +5,7 @@ using HotelBooking.Data;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
-
+builder.Services.AddSignalR();
 builder.Services.AddMemoryCache();
 builder.Services.AddSession();
 
@@ -37,7 +37,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapDefaultControllerRoute();
-
+app.MapHub<HotelBooking.Hubs.RoomHub>("/roomHub");
 SeedData.EnsurePopulated(app);
 
 await IdentitySeedData.CreateAdminAccount(app.Services);

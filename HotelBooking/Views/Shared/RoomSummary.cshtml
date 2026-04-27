@@ -13,7 +13,7 @@
             <form asp-controller="Cart" asp-action="AddToCart" method="post">
                 <input type="hidden" name="roomId" value="@Model.RoomID" />
                 <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
-                <button type="submit" class="btn btn-success btn-sm">Забронювати</button>
+                <button type="submit" id="book-btn-@Model.RoomID" class="btn btn-success btn-sm">Забронювати</button>
             </form>
         </div>
     </div>
